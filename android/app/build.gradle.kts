@@ -28,14 +28,19 @@ chaquopy {
     defaultConfig {
         version = "3.12"
         pip {
-            // music21 declare matplotlib (graphiques) dont on n'a pas besoin : on l'installe SANS ses dependances et on liste le reste.
-            install("--no-deps", "music21")
-            install("numpy"); install("chardet"); install("joblib"); install("jsonpickle")
-            install("more-itertools"); install("requests"); install("webcolors"); install("defusedxml")
+            // music21 declare matplotlib (graphiques) dont on n'a pas besoin. Chaquopy n'accepte pas "--no-deps" sur une seule ligne :
+            // on l'applique a tout (options) et on liste donc soi-meme TOUTES les dependances ci-dessous.
+            options("--no-deps")
+            // music21 et ses dependances (sans matplotlib)
+            install("music21")
+            install("numpy"); install("chardet"); install("joblib"); install("cloudpickle"); install("jsonpickle")
+            install("more-itertools"); install("webcolors"); install("defusedxml")
+            install("requests"); install("certifi"); install("charset-normalizer"); install("idna"); install("urllib3")
             // homr (lecture optique, moteur d'Andromr) : traitement d'image + generation MusicXML
-            install("opencv-python-headless"); install("pillow"); install("musicxml"); install("typing_extensions")
+            install("opencv-python-headless"); install("pillow"); install("musicxml"); install("verysimpletree"); install("typing_extensions")
             if (withPdf) {
-                install("scipy"); install("pypdf"); install("pypdfium2"); install("pdfplumber")
+                install("scipy"); install("pypdf"); install("pypdfium2")
+                install("pdfplumber"); install("pdfminer.six"); install("cryptography"); install("cffi"); install("pycparser")
             }
         }
     }
