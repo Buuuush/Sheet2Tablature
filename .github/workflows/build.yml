@@ -30,7 +30,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: android-actions/setup-android@v3
+      # Le SDK Android est deja installe sur les machines GitHub : on accepte seulement les licences,
+      # puis Gradle telecharge lui-meme la plateforme 35 et les outils de compilation dont il a besoin.
+      - name: Accepter les licences du SDK Android
+        working-directory: .
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" >> "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "8933bad161af4178b1185d1a37fbf41ea5269c55" >> "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "d56f5187479451eabf01fb78af6dfcb131a6481e" >> "$ANDROID_HOME/licenses/android-sdk-license"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
