@@ -26,7 +26,8 @@ android {
 
 chaquopy {
     defaultConfig {
-        version = "3.12"
+        // 3.10 : c'est la seule version recente de Python pour laquelle Chaquopy fournit OpenCV (opencv-python-headless 4.5.1.48)
+        version = "3.10"
         pip {
             // music21 declare matplotlib (graphiques) dont on n'a pas besoin. Chaquopy n'accepte pas "--no-deps" sur une seule ligne :
             // on l'applique a tout (options) et on liste donc soi-meme TOUTES les dependances ci-dessous.

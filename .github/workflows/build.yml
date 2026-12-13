@@ -25,10 +25,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # Chaquopy lance un Python de compilation : il doit etre en 3.12 (comme version = "3.12" dans app/build.gradle.kts)
+      # Chaquopy lance un Python de compilation : il doit etre en 3.10 (comme version = "3.10" dans app/build.gradle.kts)
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.10"
 
       # Le SDK Android est deja installe sur les machines GitHub : on accepte seulement les licences,
       # puis Gradle telecharge lui-meme la plateforme 35 et les outils de compilation dont il a besoin.
