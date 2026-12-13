@@ -39,7 +39,7 @@ chaquopy {
             // homr (lecture optique, moteur d'Andromr) : traitement d'image + generation MusicXML
             install("opencv-python-headless"); install("pillow"); install("musicxml"); install("verysimpletree"); install("typing_extensions")
             if (withPdf) {
-                install("scipy"); install("pypdf"); install("pypdfium2")
+                install("pypdf"); install("pypdfium2")
                 install("pdfplumber"); install("pdfminer.six"); install("cryptography"); install("cffi"); install("pycparser")
             }
         }

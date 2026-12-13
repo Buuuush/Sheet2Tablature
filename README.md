@@ -22,7 +22,7 @@ d'Internet ; ensuite tout fonctionne hors connexion.
 ## Compiler sur ordinateur
 1. Android Studio (Ladybug ou plus récent), JDK 17, ouvrir `android/`.
 2. Synchroniser Gradle (Internet requis), lancer sur un téléphone arm64 (ou émulateur x86_64).
-3. Si un paquet Python n'existe pas pour Android chez Chaquopy, la synchronisation échoue en le nommant. Les PDF (`scipy`, `pypdfium2`,
+3. Si un paquet Python n'existe pas pour Android chez Chaquopy, la synchronisation échoue en le nommant. Les PDF (`pypdfium2`,
    `pdfplumber`, `pypdf`) se désactivent avec `-PwithPdf=false`. `opencv-python-headless` et `musicxml` sont indispensables à la lecture des photos.
 
 ## Ce qui a été vérifié (sur PC, Python 3.12) et ce qui ne l'a pas été

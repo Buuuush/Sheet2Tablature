@@ -188,8 +188,11 @@ def _enrich_piece(piece, src: Path, rd: _Read, outdir: Path, rep: Report, *, tit
                    "(installation : sudo apt install tesseract-ocr).")
     if tempo:
         piece.tempo, piece.tempo_found = parse_tempo(tempo), True
-    elif not piece.tempo_found and ext in _IMG_SUFFIXES:
-        found = read_tempo(src)                                    # figure de note + nombre, lus dans l'image
+    elif not piece.tempo_found and ext in _IMG_SUFFIXES and shutil.which("tesseract") is not None:
+        try:
+            found = read_tempo(src)                                # figure de note + nombre, lus dans l'image (necessite tesseract)
+        except ImportError:                                        # scipy/scikit-image absents (cas de l'app Android)
+            found = None
         if found:
             unit, bpm, others = found
             piece.tempo, piece.tempo_found = f"{unit}={bpm}", True
