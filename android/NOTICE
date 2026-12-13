@@ -1,0 +1,12 @@
+accordeon-tab - licence GPL-3.0-or-later.
+
+Le gabarit LilyPond (accordeon_tab/templates/tabliato.ly) et la logique de conversion de la syntaxe
+de tablature (accordeon_tab/tab2ly.py) sont derives de Tabliato
+(https://github.com/Jean-Romain/tabliato, (c) Jean-Romain Roussel, GPL-3.0-or-later).
+Deux parentheses superflues du gabarit d'origine ont ete retirees pour LilyPond 2.24.
+
+Fichiers non distribues : cette archive ne contient aucune partition, aucun enregistrement, aucune capture de logiciel tiers ni
+aucun code decompile appartenant a des tiers ; les exemples et les tests utilisent des melodies synthetiques inventees pour le projet.
+Audiveris (AGPL-3.0), LilyPond (GPL), Tesseract et ses modeles (Apache-2.0), ffmpeg et TablEdit sont des programmes tiers qui ne sont
+PAS inclus : Audiveris et les modeles OCR sont telecharges sur demande, avec l'accord de l'utilisateur, depuis leurs depots officiels.
+Le format de fichier .tef (TablEdit) a ete decrit par observation de fichiers ; ce projet n'est ni affilie ni approuve par TablEdit.

@@ -1,0 +1,377 @@
+{
+ "_aide": [
+  "Cartographie des claviers. Fichier destine a etre modifie a la main.",
+  "droite.pousse / droite.tire : numero de bouton -> note (notation anglo-saxonne + octave, ex. G4, F#4, Eb5).",
+  "Un apostrophe (') = 2e rangee, deux apostrophes ('') = 3e rangee ; sans apostrophe = 1ere rangee.",
+  "gauche : liste de boutons. type = basse | accord ; sens = p (pousse) | t (tire).",
+  "  label = lettre utilisee dans la syntaxe Tabliato (majuscule = basse, minuscule = accord, 'a' = La mineur).",
+  "  racine = fondamentale ; qualite = maj | min (accords) ; lily = notes LilyPond (uniquement pour le fichier MIDI).",
+  "Un clavier peut heriter d'un autre : 'herite', 'surcharges_droite' (remplace des boutons), 'ajouts_droite' / 'ajouts_gauche'.",
+  "Les octaves de la 3e rangee ne sont pas indiquees sur le plan PDF : elles sont deduites de la croissance des hauteurs (G#3..Eb6), a verifier sur votre instrument."
+ ],
+ "clavier_par_defaut": "2_rangs_8_basses",
+ "claviers": {
+  "2_rangs_8_basses": {
+   "nom": "Loffet 2 rangs 8 basses Sol/Do",
+   "droite": {
+    "pousse": {
+     "1": "B2",
+     "2": "D3",
+     "3": "G3",
+     "4": "B3",
+     "5": "D4",
+     "6": "G4",
+     "7": "B4",
+     "8": "D5",
+     "9": "G5",
+     "10": "B5",
+     "11": "D6",
+     "1'": "E3",
+     "2'": "G3",
+     "3'": "C4",
+     "4'": "E4",
+     "5'": "G4",
+     "6'": "C5",
+     "7'": "E5",
+     "8'": "G5",
+     "9'": "C6",
+     "10'": "E6"
+    },
+    "tire": {
+     "1": "D3",
+     "2": "F#3",
+     "3": "A3",
+     "4": "C4",
+     "5": "E4",
+     "6": "F#4",
+     "7": "A4",
+     "8": "C5",
+     "9": "E5",
+     "10": "F#5",
+     "11": "A5",
+     "1'": "G3",
+     "2'": "B3",
+     "3'": "D4",
+     "4'": "F4",
+     "5'": "A4",
+     "6'": "B4",
+     "7'": "D5",
+     "8'": "F5",
+     "9'": "A5",
+     "10'": "B5"
+    }
+   },
+   "gauche": [
+    {
+     "label": "C",
+     "type": "basse",
+     "sens": "p",
+     "racine": "C",
+     "lily": "<c, c>"
+    },
+    {
+     "label": "G",
+     "type": "basse",
+     "sens": "t",
+     "racine": "G",
+     "lily": "<g, g>"
+    },
+    {
+     "label": "G",
+     "type": "basse",
+     "sens": "p",
+     "racine": "G",
+     "lily": "<g, g>"
+    },
+    {
+     "label": "D",
+     "type": "basse",
+     "sens": "t",
+     "racine": "D",
+     "lily": "<d, d>"
+    },
+    {
+     "label": "F",
+     "type": "basse",
+     "sens": "p",
+     "racine": "F",
+     "lily": "<f, f>"
+    },
+    {
+     "label": "F",
+     "type": "basse",
+     "sens": "t",
+     "racine": "F",
+     "lily": "<f, f>"
+    },
+    {
+     "label": "E",
+     "type": "basse",
+     "sens": "p",
+     "racine": "E",
+     "lily": "<e, e>"
+    },
+    {
+     "label": "A",
+     "type": "basse",
+     "sens": "t",
+     "racine": "A",
+     "lily": "<a, a>"
+    },
+    {
+     "label": "c",
+     "type": "accord",
+     "sens": "p",
+     "racine": "C",
+     "qualite": "maj",
+     "lily": "<c e g>"
+    },
+    {
+     "label": "g",
+     "type": "accord",
+     "sens": "t",
+     "racine": "G",
+     "qualite": "maj",
+     "lily": "<g b d>"
+    },
+    {
+     "label": "g",
+     "type": "accord",
+     "sens": "p",
+     "racine": "G",
+     "qualite": "maj",
+     "lily": "<g b d>"
+    },
+    {
+     "label": "d",
+     "type": "accord",
+     "sens": "t",
+     "racine": "D",
+     "qualite": "maj",
+     "lily": "<d fis a>"
+    },
+    {
+     "label": "f",
+     "type": "accord",
+     "sens": "p",
+     "racine": "F",
+     "qualite": "maj",
+     "lily": "<f a c>"
+    },
+    {
+     "label": "f",
+     "type": "accord",
+     "sens": "t",
+     "racine": "F",
+     "qualite": "maj",
+     "lily": "<f a c>"
+    },
+    {
+     "label": "e",
+     "type": "accord",
+     "sens": "p",
+     "racine": "E",
+     "qualite": "maj",
+     "lily": "<e gis b>"
+    },
+    {
+     "label": "a",
+     "type": "accord",
+     "sens": "t",
+     "racine": "A",
+     "qualite": "min",
+     "lily": "<a c e>"
+    }
+   ]
+  },
+  "3_rangs_12_basses": {
+   "nom": "Loffet 3 rangs 12 basses Sol/Do + alterations",
+   "herite": "2_rangs_8_basses",
+   "surcharges_droite": {
+    "tire": {
+     "1": "E3",
+     "1'": "F3"
+    }
+   },
+   "ajouts_droite": {
+    "pousse": {
+     "1''": "G#3",
+     "2''": "A3",
+     "3''": "Eb4",
+     "4''": "G#4",
+     "5''": "A4",
+     "6''": "Eb5",
+     "7''": "G#5",
+     "8''": "A5",
+     "9''": "Eb6"
+    },
+    "tire": {
+     "1''": "Bb3",
+     "2''": "C#4",
+     "3''": "G4",
+     "4''": "G#4",
+     "5''": "Bb4",
+     "6''": "C#5",
+     "7''": "G5",
+     "8''": "G#5",
+     "9''": "Bb5"
+    }
+   },
+   "ajouts_gauche": [
+    {
+     "label": "G#",
+     "type": "basse",
+     "sens": "p",
+     "racine": "G#",
+     "lily": "<gis, gis>"
+    },
+    {
+     "label": "B",
+     "type": "basse",
+     "sens": "t",
+     "racine": "B",
+     "lily": "<b, b>"
+    },
+    {
+     "label": "Eb",
+     "type": "basse",
+     "sens": "p",
+     "racine": "Eb",
+     "lily": "<ees, ees>"
+    },
+    {
+     "label": "Bb",
+     "type": "basse",
+     "sens": "t",
+     "racine": "Bb",
+     "lily": "<bes, bes>"
+    },
+    {
+     "label": "g#",
+     "type": "accord",
+     "sens": "p",
+     "racine": "G#",
+     "qualite": "maj",
+     "lily": "<gis bis dis>"
+    },
+    {
+     "label": "b",
+     "type": "accord",
+     "sens": "t",
+     "racine": "B",
+     "qualite": "min",
+     "lily": "<b d fis>"
+    },
+    {
+     "label": "eb",
+     "type": "accord",
+     "sens": "p",
+     "racine": "Eb",
+     "qualite": "maj",
+     "lily": "<ees g bes>"
+    },
+    {
+     "label": "bb",
+     "type": "accord",
+     "sens": "t",
+     "racine": "Bb",
+     "qualite": "maj",
+     "lily": "<bes d f>"
+    }
+   ]
+  }
+ },
+ "motifs_par_mesure": {
+  "_aide": "Numero de motif Tabliato : 4=B  5=a  0=r  1=Bra  2=Brar  3=Brarar. 22 = BrarBrar. Les silences (r) ne s'affichent pas.",
+  "2/4": "2",
+  "3/4": "3",
+  "4/4": "22",
+  "2/2": "2",
+  "3/8": "1",
+  "6/8": "2",
+  "9/8": "3",
+  "12/8": "22",
+  "8/4": "2222",
+  "6/4": "33"
+ },
+ "motifs_candidats": {
+  "_aide": "Motifs de basses par signature, du plus caracteristique au dernier recours. '3-3-2' = Baa Baa Ba (groupes de 3,3,2 temps : B puis a a...). Le motif choisi est le premier qui aligne les changements d'accord sur ses attaques.",
+  "8/4": [
+   "3-3-2",
+   "2-2-2-2",
+   "4-4"
+  ],
+  "5/4": [
+   "3-2",
+   "2-3"
+  ],
+  "7/4": [
+   "3-2-2",
+   "2-2-3"
+  ]
+ },
+ "accords_etendus": {
+  "_aide": "Symbole d'accord etendu -> basse + accord(s) du clavier Sol/Do (table fournie par l'utilisateur). Deux accords = joues ensemble (meme sens). Hors table : extension ignoree (triade).",
+  "Dm7": {
+   "basse": "D",
+   "accords": [
+    "f"
+   ]
+  },
+  "Em7": {
+   "basse": "E",
+   "accords": [
+    "g"
+   ]
+  },
+  "Am7": {
+   "basse": "A",
+   "accords": [
+    "a",
+    "f"
+   ]
+  },
+  "Gm7": {
+   "basse": "G",
+   "accords": [
+    "f"
+   ]
+  },
+  "Csus4": {
+   "basse": "C",
+   "accords": [
+    "f"
+   ]
+  },
+  "G7": {
+   "basse": "F",
+   "accords": [
+    "g"
+   ]
+  },
+  "Dsus2": {
+   "basse": "D",
+   "accords": [
+    "a"
+   ]
+  },
+  "Gsus2": {
+   "basse": "G",
+   "accords": [
+    "a"
+   ]
+  },
+  "Fmaj7": {
+   "basse": "F",
+   "accords": [
+    "a"
+   ]
+  },
+  "Cmaj7": {
+   "basse": "C",
+   "accords": [
+    "e"
+   ]
+  }
+ }
+}
