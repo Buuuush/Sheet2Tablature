@@ -44,10 +44,16 @@ jobs:
         with:
           gradle-version: "8.10.2"
 
-      - name: Compiler (debug)
+      - name: Compiler (debug) - jusqu'a 4 essais (les erreurs 429 de Maven sont passageres)
         run: |
           WITH_PDF="${{ github.event_name == 'workflow_dispatch' && inputs.with_pdf || 'true' }}"
-          gradle assembleDebug -PwithPdf="$WITH_PDF" --stacktrace
+          for i in 1 2 3 4; do
+            echo "=== Essai $i ==="
+            if gradle assembleDebug -PwithPdf="$WITH_PDF" --stacktrace; then exit 0; fi
+            echo "Essai $i echoue ; les fichiers deja telecharges sont conserves. Nouvelle tentative dans 90 s."
+            sleep 90
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
